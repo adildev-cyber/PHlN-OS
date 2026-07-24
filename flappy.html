@@ -1,0 +1,8 @@
+<!DOCTYPE html><html><body style="margin:0;background:skyblue;overflow:hidden">
+<canvas id="c"></canvas><script>
+let c=document.getElementById('c'),x=c.getContext('2d');c.width=400;c.height=600;let bird={y:300,vy:0},pipes=[],score=0;
+document.onclick=()=>bird.vy=-8;setInterval(()=>pipes.push({x:400,gap:Math.random()*200+100}),1500);
+function loop(){bird.vy+=0.4;bird.y+=bird.vy;x.clearRect(0,0,400,600);
+pipes.forEach(p=>{p.x-=3;x.fillStyle='green';x.fillRect(p.x,0,50,p.gap);x.fillRect(p.x,p.gap+100,50,600)});
+x.fillStyle='yellow';x.fillRect(100,bird.y,30,30);requestAnimationFrame(loop);}loop();
+</script></body></html>

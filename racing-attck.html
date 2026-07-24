@@ -1,0 +1,8 @@
+<!DOCTYPE html><html><body style="margin:0;background:#222;overflow:hidden">
+<canvas id="c"></canvas><script>
+let c=document.getElementById('c'),x=c.getContext('2d');c.width=400;c.height=window.innerHeight;let car={x:180},bullets=[],enemies=[],score=0;
+document.onkeydown=e=>{if(e.key=='a')car.x-=20;if(e.key=='d')car.x+=20;if(e.key==' ')bullets.push({x:car.x+18,y:c.height-120})};
+setInterval(()=>enemies.push({x:Math.random()*360,y:-60}),1000);
+function loop(){x.fillStyle='#333';x.fillRect(0,0,400,c.height);bullets.forEach(b=>{b.y-=10;x.fillStyle='yellow';x.fillRect(b.x,b.y,4,10)});
+enemies.forEach(e=>{e.y+=5;x.fillStyle='red';x.fillRect(e.x,e.y,40,60)});x.fillStyle='cyan';x.fillRect(car.x,c.height-100,40,80);requestAnimationFrame(loop);}loop();
+</script></body></html>

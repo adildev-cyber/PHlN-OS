@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>PHLN OS V7.4</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body oncontextmenu="return false">
+<div id="cursor"></div>
+<div id="contextMenu">
+  <div onmousedown="screenshot()">📸 Screenshot</div>
+  <div onmousedown="toggleRecord()">🎥 Rekam Layar</div>
+  <div onmousedown="lockDesktop()">🔒 Kunci Desktop</div>
+</div>
+
+<div id="desktop">
+  <div id="taskbar">
+    <div id="startBtn" onmousedown="toggleStartMenu()">⊞ PHLN</div>
+    <div id="taskbarApps"></div>
+    <div id="systemTray">
+      <span id="wifiStatus" onmousedown="toggleWifi()">📶 Off</span>
+      <span id="recBtn" onmousedown="toggleRecord()">⏺️</span>
+      <span id="themeBtn" onmousedown="toggleTheme()">🌙</span>
+      <span id="clock"></span>
+    </div>
+  </div>
+
+  <div id="desktopIcons"></div>
+
+  <div id="startMenu">
+    <div class="start-header">PHLN OS v7.4</div>
+    <div class="start-section"><h3>🎮 Game</h3><div id="myGames"></div></div>
+    <div class="start-section"><h3>📱 Aplikasi</h3>
+      <button onmousedown="openPHLMG()">📦 PHLMG Store</button>
+      <button onmousedown="openBrowser()">🌐 Browser</button>
+      <button onmousedown="openCalculator()">🧮 Kalkulator</button>
+      <button onmousedown="openNotepad()">📝 Notepad</button>
+      <button onmousedown="openGallery()">🖼️ Galeri</button>
+    </div>
+    <div class="start-section"><h3>⚙️ Sistem</h3>
+      <button onmousedown="openFileManager()">📁 File Manager</button>
+      <button onmousedown="openSettings()">⚙️ Pengaturan</button>
+    </div>
+  </div>
+
+  <!-- NOTEPAD -->
+  <div id="notepadWindow" class="window">
+    <div class="window-bar">Notepad <span onmousedown="minimizeWindow('notepadWindow')">_</span> <span onmousedown="closeNotepad()">X</span></div>
+    <textarea id="notepadText" placeholder="Ketik catatan kamu disini..."></textarea>
+    <button onmousedown="saveNote()">💾 Simpan</button>
+  </div>
+
+  <!-- GALERI -->
+  <div id="galleryWindow" class="window">
+    <div class="window-bar">Galeri <span onmousedown="minimizeWindow('galleryWindow')">_</span> <span onmousedown="closeGallery()">X</span></div>
+    <input type="file" accept="image/*" onchange="addImage(event)">
+    <div id="galleryGrid"></div>
+  </div>
+
+  <!-- KALKULATOR -->
+  <div id="calcWindow" class="window">
+    <div class="window-bar">Kalkulator Pintar <span onmousedown="minimizeWindow('calcWindow')">_</span> <span onmousedown="closeCalculator()">X</span></div>
+    <div id="calcDisplay">0</div>
+    <div id="calcButtons">
+      <button onmousedown="calcInput('C')">C</button><button onmousedown="calcInput(')">(</button><button onmousedown="calcInput(')')">)</button><button onmousedown="calcInput('/')">/</button>
+      <button onmousedown="calcInput('7')">7</button><button onmousedown="calcInput('8')">8</button><button onmousedown="calcInput('9')">9</button><button onmousedown="calcInput('*')">*</button>
+      <button onmousedown="calcInput('4')">4</button><button onmousedown="calcInput('5')">5</button><button onmousedown="calcInput('6')">6</button><button onmousedown="calcInput('-')">-</button>
+      <button onmousedown="calcInput('1')">1</button><button onmousedown="calcInput('2')">2</button><button onmousedown="calcInput('3')">3</button><button onmousedown="calcInput('+')">+</button>
+      <button onmousedown="calcInput('0')">0</button><button onmousedown="calcInput('.')">.</button><button onmousedown="calcInput('sqrt(')">√</button><button onmousedown="calcInput('^')">^</button>
+      <button onmousedown="calcInput('sin(')">sin</button><button onmousedown="calcInput('cos(')">cos</button><button onmousedown="calcInput('%')">%</button><button class="equals" onmousedown="calcResult()">=</button>
+    </div>
+  </div>
+
+  <!-- BROWSER -->
+  <div id="browserWindow" class="window">
+    <div class="window-bar">PHLN Browser <span onmousedown="minimizeWindow('browserWindow')">_</span> <span onmousedown="closeBrowser()">X</span></div>
+    <div class="browser-bar">
+      <input type="text" id="browserUrl" placeholder="https://google.com" onkeydown="if(event.key=='Enter')loadUrl()">
+      <button onmousedown="loadUrl()">Go</button>
+    </div>
+    <iframe id="browserFrame" src="https://www.google.com"></iframe>
+  </div>
+
+  <!-- PHLMG -->
+  <div id="phlmgWindow" class="window">
+    <div class="window-bar">PHLMG STORE <span onmousedown="minimizeWindow('phlmgWindow')">_</span> <span onmousedown="closePHLMG()">X</span></div>
+    <div class="phlmg-upload">
+      <h3>📤 Upload Game.html Kamu</h3>
+      <input type="file" id="uploadGame" accept=".html" onchange="uploadGame(event)">
+      <button onmousedown="createGame()">+ Buat Game Baru</button>
+    </div>
+    <div id="phlmgGrid"></div>
+  </div>
+
+  <!-- GAME PLAYER -->
+  <div id="gamePlayer" class="window draggable">
+    <div class="window-bar"><span id="gameTitle">Game</span> <span onmousedown="minimizeWindow('gamePlayer')">_</span> <span onmousedown="closeGame()">X</span></div>
+    <iframe id="gameFrame" sandbox="allow-scripts"></iframe>
+  </div>
+
+  <!-- SETTINGS -->
+  <div id="settingsWindow" class="window">
+    <div class="window-bar">Pengaturan <span onmousedown="minimizeWindow('settingsWindow')">_</span> <span onmousedown="closeSettings()">X</span></div>
+    <h3>Jaringan</h3><div class="setting-item"><label>WiFi</label><label class="switch"><input type="checkbox" id="wifiToggle" onchange="toggleWifi()"><span class="slider"></span></label></div>
+    <button onmousedown="openWifiSettings()">Buka Pengaturan WiFi HP</button>
+  </div>
+
+  <!-- FILE MANAGER -->
+  <div id="fileWindow" class="window">
+    <div class="window-bar">File Manager <span onmousedown="minimizeWindow('fileWindow')">_</span> <span onmousedown="closeFileManager()">X</span></div>
+    <div id="fileList"></div>
+  </div>
+</div>
+<canvas id="captureCanvas" style="display:none"></canvas>
+<script src="launcher.js"></script>
+</body>
+</html>

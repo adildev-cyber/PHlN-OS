@@ -1,0 +1,8 @@
+<!DOCTYPE html><html><body style="margin:0;background:linear-gradient(blue,skyblue);overflow:hidden">
+<canvas id="c"></canvas><script>
+let c=document.getElementById('c'),x=c.getContext('2d');c.width=window.innerWidth;c.height=window.innerHeight;let basket={x:c.width/2},gifts=[],score=0;
+document.onmousemove=e=>basket.x=e.clientX;
+setInterval(()=>gifts.push({x:Math.random()*c.width,y:0}),600);
+function loop(){x.clearRect(0,0,c.width,c.height);gifts.forEach((g,i)=>{g.y+=4;x.fillStyle='gold';x.fillRect(g.x,g.y,30,30);if(g.y>c.height-50&&Math.abs(g.x-basket.x)<60){score++;gifts.splice(i,1)}});
+x.fillStyle='brown';x.fillRect(basket.x-50,c.height-30,100,20);x.fillStyle='#fff';x.font='24px Arial';x.fillText('Score: '+score,20,40);requestAnimationFrame(loop);}loop();
+</script></body></html>

@@ -1,0 +1,9 @@
+<!DOCTYPE html><html><body style="margin:0;background:#111;display:flex;justify-content:center">
+<canvas id="c" width="300" height="600" style="border:2px solid #fff"></canvas><script>
+let c=document.getElementById('c'),x=c.getContext('2d'),board=Array(20).fill().map(()=>Array(10).fill(0));
+let piece={x:4,y:0,shape:[[1,1],[1,1]]};
+function draw(){x.fillStyle='#111';x.fillRect(0,0,300,600);board.forEach((row,i)=>row.forEach((v,j)=>{if(v){x.fillStyle='#0ff';x.fillRect(j*30,i*30,28,28)}}));
+piece.shape.forEach((row,i)=>row.forEach((v,j)=>{if(v){x.fillStyle='#ff0';x.fillRect((piece.x+j)*30,(piece.y+i)*30,28,28)}}))}
+setInterval(()=>{piece.y++;draw();if(piece.y>18)piece.y=0},500);
+document.onkeydown=e=>{if(e.key=='ArrowLeft')piece.x--;if(e.key=='ArrowRight')piece.x++;if(e.key=='ArrowDown')piece.y++}
+</script></body></html>

@@ -1,0 +1,10 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width, initial-scale=1.0"></head><body style="margin:0;background:#000;display:flex;justify-content:center;align-items:center;height:100vh">
+<canvas id="c" width="400" height="400" style="border:2px solid #0f0"></canvas><script>
+let c=document.getElementById('c'),x=c.getContext('2d'),s=[{x:10,y:10}],d='r',f={x:5,y:5},score=0;
+document.onkeydown=e=>{if(e.key=='ArrowLeft')d='l';if(e.key=='ArrowRight')d='r';if(e.key=='ArrowUp')d='u';if(e.key=='ArrowDown')d='d'};
+setInterval(()=>{let h={...s[0]};if(d=='r')h.x++;if(d=='l')h.x--;if(d=='u')h.y--;if(d=='d')h.y++;
+if(h.x<0||h.y<0||h.x>19||h.y>19){h={x:10,y:10};s=[h];score=0}
+s.unshift(h);if(h.x==f.x&&h.y==f.y){score++;f={x:Math.floor(Math.random()*20),y:Math.floor(Math.random()*20)}}else s.pop();
+x.fillStyle='#000';x.fillRect(0,0,400,400);x.fillStyle='#0f0';s.forEach(p=>x.fillRect(p.x*20,p.y*20,18,18));x.fillStyle='red';x.fillRect(f.x*20,f.y*20,18,18);
+x.fillStyle='#fff';x.font='16px Arial';x.fillText('Score: '+score,10,20)},120);
+</script></body></html>

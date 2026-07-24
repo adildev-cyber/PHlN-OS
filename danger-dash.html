@@ -1,0 +1,8 @@
+<!DOCTYPE html><html><body style="margin:0;background:#000;overflow:hidden">
+<canvas id="c"></canvas><script>
+let c=document.getElementById('c'),x=c.getContext('2d');c.width=400;c.height=window.innerHeight;let player={x:180},obs=[],speed=6;
+document.onkeydown=e=>{if(e.key=='a')player.x-=20;if(e.key=='d')player.x+=20};
+setInterval(()=>obs.push({x:Math.random()*360,y:-40}),700);
+function loop(){x.fillStyle='#000';x.fillRect(0,0,400,c.height);obs.forEach(o=>{o.y+=speed;x.fillStyle='orange';x.fillRect(o.x,o.y,40,40)});
+x.fillStyle='#0f0';x.fillRect(player.x,c.height-60,40,40);requestAnimationFrame(loop);}loop();
+</script></body></html>

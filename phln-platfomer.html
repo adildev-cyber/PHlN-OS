@@ -1,0 +1,9 @@
+<!DOCTYPE html><html><body style="margin:0;background:skyblue;overflow:hidden">
+<canvas id="c"></canvas><script>
+let c=document.getElementById('c'),x=c.getContext('2d');c.width=window.innerWidth;c.height=window.innerHeight;
+let p={x:50,y:300,vx:0,vy:0},g=0.5,jump=false;
+document.onkeydown=e=>{if(e.key=='d')p.vx=5;if(e.key=='a')p.vx=-5;if(e.key=='w'&&!jump){p.vy=-15;jump=true}};
+document.onkeyup=e=>{if(e.key=='d'||e.key=='a')p.vx=0};
+function loop(){p.vy+=g;p.x+=p.vx;p.y+=p.vy;if(p.y>350){p.y=350;jump=false}
+x.clearRect(0,0,c.width,c.height);x.fillStyle='green';x.fillRect(0,380,c.width,20);x.fillStyle='red';x.fillRect(p.x,p.y,40,40);requestAnimationFrame(loop)}loop();
+</script></body></html>

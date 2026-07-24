@@ -1,0 +1,7 @@
+<!DOCTYPE html><html><body style="margin:0;background:#1a1a1a;overflow:hidden">
+<canvas id="c"></canvas><script>
+let c=document.getElementById('c'),x=c.getContext('2d');c.width=400;c.height=window.innerHeight;let ninja={x:180,y:c.height-100,vy:0},platforms=[{y:c.height-50}];
+document.onkeydown=e=>{if(e.key=='a')ninja.x-=15;if(e.key=='d')ninja.x+=15;if(e.key=='w')ninja.vy=-12};
+function loop(){ninja.vy+=0.5;ninja.y+=ninja.vy;if(ninja.y>c.height-100){ninja.y=c.height-100;ninja.vy=0}
+x.fillStyle='#1a1a1a';x.fillRect(0,0,400,c.height);x.fillStyle='purple';x.fillRect(ninja.x,ninja.y,30,30);requestAnimationFrame(loop);}loop();
+</script></body></html>
